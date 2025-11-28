@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Sinh Thái Kỹ Thuật Số</title>
+    <title>Hệ Sinh Thái Kỹ Thuật Số v2.0</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Electrolize&display=swap');
         
         * {
             margin: 0;
@@ -14,12 +14,12 @@
         }
         
         body {
-            background: #0a0a1a;
+            background: linear-gradient(135deg, #0a0a12 0%, #0d1520 50%, #0a1018 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'Rajdhani', sans-serif;
             overflow: hidden;
         }
         
@@ -28,69 +28,125 @@
         }
         
         canvas {
-            border-radius: 12px;
+            border-radius: 16px;
             box-shadow: 
-                0 0 60px rgba(0, 150, 255, 0.3),
-                inset 0 0 120px rgba(0, 100, 200, 0.1);
+                0 0 80px rgba(0, 180, 255, 0.25),
+                0 0 150px rgba(0, 100, 180, 0.15),
+                inset 0 0 100px rgba(0, 150, 255, 0.05);
+            border: 2px solid rgba(0, 200, 255, 0.2);
         }
         
         .hud {
             position: absolute;
             top: 15px;
             left: 15px;
-            background: linear-gradient(135deg, rgba(0,20,40,0.9), rgba(0,40,60,0.85));
-            padding: 15px 20px;
-            border-radius: 10px;
+            background: linear-gradient(145deg, rgba(5,20,35,0.95), rgba(10,30,50,0.9));
+            padding: 18px 22px;
+            border-radius: 14px;
             color: #00ffcc;
             font-size: 13px;
-            border: 1px solid rgba(0, 255, 200, 0.3);
-            backdrop-filter: blur(10px);
-            min-width: 180px;
+            border: 1px solid rgba(0, 255, 200, 0.25);
+            backdrop-filter: blur(15px);
+            min-width: 220px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
         }
         
         .hud h3 {
-            color: #00ccff;
-            margin-bottom: 12px;
-            font-size: 14px;
+            color: #00e5ff;
+            margin-bottom: 14px;
+            font-size: 15px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+            letter-spacing: 3px;
+            font-family: 'Electrolize', sans-serif;
+            text-shadow: 0 0 15px rgba(0, 230, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .stat {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 8px 0;
-            padding: 5px 0;
-            border-bottom: 1px solid rgba(0, 255, 200, 0.1);
+            margin: 10px 0;
+            padding: 8px 10px;
+            background: rgba(0,50,80,0.3);
+            border-radius: 8px;
+            border-left: 3px solid;
+            transition: all 0.3s;
         }
         
-        .stat:last-child {
-            border-bottom: none;
+        .stat:hover {
+            background: rgba(0,80,120,0.4);
+            transform: translateX(3px);
         }
+        
+        .stat.apex { border-left-color: #ff0066; }
+        .stat.predator { border-left-color: #ff6644; }
+        .stat.prey { border-left-color: #44ffaa; }
+        .stat.jellyfish { border-left-color: #cc66ff; }
+        .stat.plant { border-left-color: #88ff44; }
         
         .stat-label {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            font-size: 12px;
         }
         
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
+        .icon {
+            font-size: 16px;
         }
-        
-        .dot.predator { background: #ff4466; box-shadow: 0 0 8px #ff4466; }
-        .dot.prey { background: #44ff88; box-shadow: 0 0 8px #44ff88; }
-        .dot.plant { background: #88ff44; box-shadow: 0 0 8px #88ff44; }
         
         .stat-value {
             font-weight: bold;
             color: #ffffff;
-            font-size: 16px;
+            font-size: 18px;
+            font-family: 'Electrolize', sans-serif;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .graph-container {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0,255,200,0.15);
+        }
+        
+        .graph-container h4 {
+            font-size: 11px;
+            color: #66ccff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        #populationGraph {
+            width: 100%;
+            height: 60px;
+            background: rgba(0,20,40,0.5);
+            border-radius: 6px;
+            border: 1px solid rgba(0,150,200,0.2);
+        }
+        
+        .time-display {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(0,80,120,0.3);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .time-display .label {
+            font-size: 10px;
+            color: #88bbcc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .time-display .value {
+            font-size: 20px;
+            color: #00ffee;
+            font-family: 'Electrolize', sans-serif;
         }
         
         .controls {
@@ -98,82 +154,244 @@
             bottom: 15px;
             left: 15px;
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 500px;
         }
         
         button {
-            background: linear-gradient(135deg, rgba(0,100,150,0.8), rgba(0,60,100,0.8));
-            border: 1px solid rgba(0, 200, 255, 0.4);
-            color: #00ffcc;
-            padding: 8px 16px;
-            border-radius: 6px;
+            background: linear-gradient(145deg, rgba(0,80,120,0.9), rgba(0,50,80,0.9));
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            color: #00ffee;
+            padding: 10px 16px;
+            border-radius: 8px;
             cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
             transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        button:hover {
+            background: linear-gradient(145deg, rgba(0,120,160,0.95), rgba(0,80,120,0.95));
+            box-shadow: 0 0 25px rgba(0, 200, 255, 0.4);
+            transform: translateY(-2px);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .info-panel {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(145deg, rgba(5,20,35,0.95), rgba(10,30,50,0.9));
+            padding: 15px 18px;
+            border-radius: 14px;
+            color: #aaddff;
+            font-size: 11px;
+            border: 1px solid rgba(0, 255, 200, 0.25);
+            backdrop-filter: blur(15px);
+            max-width: 200px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        .info-panel h4 {
+            color: #00e5ff;
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Electrolize', sans-serif;
+        }
+        
+        .legend-item {
+            margin: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 8px;
+            background: rgba(0,40,60,0.4);
+            border-radius: 6px;
+            line-height: 1.4;
+        }
+        
+        .legend-icon {
+            font-size: 14px;
+            min-width: 20px;
+        }
+        
+        .event-log {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: linear-gradient(145deg, rgba(5,20,35,0.9), rgba(10,30,50,0.85));
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #88ccdd;
+            font-size: 10px;
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            backdrop-filter: blur(10px);
+            width: 220px;
+            max-height: 150px;
+            overflow: hidden;
+        }
+        
+        .event-log h4 {
+            color: #00ccff;
+            font-size: 11px;
+            margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
         
-        button:hover {
-            background: linear-gradient(135deg, rgba(0,150,200,0.9), rgba(0,100,150,0.9));
-            box-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
-            transform: translateY(-2px);
+        .event-list {
+            max-height: 110px;
+            overflow-y: auto;
         }
         
-        .legend {
+        .event-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .event-list::-webkit-scrollbar-thumb {
+            background: rgba(0,200,255,0.3);
+            border-radius: 2px;
+        }
+        
+        .event {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(0,150,200,0.1);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .event.birth { color: #44ff88; }
+        .event.death { color: #ff6666; }
+        .event.hunt { color: #ffaa44; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .speed-control {
             position: absolute;
-            bottom: 15px;
+            top: 50%;
             right: 15px;
-            background: linear-gradient(135deg, rgba(0,20,40,0.9), rgba(0,40,60,0.85));
-            padding: 12px 15px;
-            border-radius: 10px;
-            color: #aaddff;
-            font-size: 10px;
-            border: 1px solid rgba(0, 255, 200, 0.3);
-            backdrop-filter: blur(10px);
+            transform: translateY(-50%);
+            background: linear-gradient(145deg, rgba(5,20,35,0.9), rgba(10,30,50,0.85));
+            padding: 15px 12px;
+            border-radius: 25px;
+            border: 1px solid rgba(0, 200, 255, 0.2);
         }
         
-        .legend-item {
-            margin: 4px 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .speed-btn {
+            display: block;
+            width: 40px;
+            height: 40px;
+            margin: 5px 0;
+            border-radius: 50%;
+            padding: 0;
+            font-size: 16px;
+            justify-content: center;
+        }
+        
+        .speed-btn.active {
+            background: linear-gradient(145deg, rgba(0,180,220,0.9), rgba(0,120,160,0.9));
+            box-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
         }
     </style>
 </head>
 <body>
     <div class="container">
         <canvas id="ecosystem"></canvas>
+        
         <div class="hud">
-            <h3>📊 Thống Kê</h3>
-            <div class="stat">
-                <span class="stat-label"><span class="dot predator"></span>Kẻ săn mồi</span>
+            <h3>📊 Thống Kê Sinh Thái</h3>
+            <div class="stat apex">
+                <span class="stat-label"><span class="icon">🦈</span>Siêu thú săn</span>
+                <span class="stat-value" id="apexCount">0</span>
+            </div>
+            <div class="stat predator">
+                <span class="stat-label"><span class="icon">🐟</span>Thú săn mồi</span>
                 <span class="stat-value" id="predatorCount">0</span>
             </div>
-            <div class="stat">
-                <span class="stat-label"><span class="dot prey"></span>Con mồi</span>
+            <div class="stat prey">
+                <span class="stat-label"><span class="icon">🐠</span>Con mồi</span>
                 <span class="stat-value" id="preyCount">0</span>
             </div>
-            <div class="stat">
-                <span class="stat-label"><span class="dot plant"></span>Thực vật</span>
+            <div class="stat jellyfish">
+                <span class="stat-label"><span class="icon">🎐</span>Sứa</span>
+                <span class="stat-value" id="jellyfishCount">0</span>
+            </div>
+            <div class="stat plant">
+                <span class="stat-label"><span class="icon">🌿</span>Thực vật</span>
                 <span class="stat-value" id="plantCount">0</span>
             </div>
-            <div class="stat" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,255,200,0.2);">
-                <span class="stat-label">⏱️ Thế hệ</span>
-                <span class="stat-value" id="generation">1</span>
+            
+            <div class="graph-container">
+                <h4>📈 Biểu đồ dân số</h4>
+                <canvas id="populationGraph"></canvas>
+            </div>
+            
+            <div class="time-display">
+                <div class="label">Thời gian mô phỏng</div>
+                <div class="value" id="simTime">00:00</div>
             </div>
         </div>
-        <div class="controls">
-            <button onclick="addPredator()">+ Kẻ săn</button>
-            <button onclick="addPrey()">+ Con mồi</button>
-            <button onclick="togglePause()">⏸️ Tạm dừng</button>
-            <button onclick="resetEcosystem()">🔄 Reset</button>
+        
+        <div class="info-panel">
+            <h4>🧬 Chuỗi thức ăn</h4>
+            <div class="legend-item">
+                <span class="legend-icon">🦈</span>
+                <span>Siêu thú săn - Săn tất cả, vua của biển</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-icon">🐟</span>
+                <span>Thú săn - Săn con mồi, tránh siêu thú</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-icon">🐠</span>
+                <span>Con mồi - Ăn cây, bơi theo bầy</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-icon">🎐</span>
+                <span>Sứa - Trôi nổi, độc với cá nhỏ</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-icon">🌿</span>
+                <span>Thực vật - Nguồn thức ăn chính</span>
+            </div>
         </div>
-        <div class="legend">
-            <div class="legend-item">🔴 Kẻ săn mồi - Săn con mồi</div>
-            <div class="legend-item">🟢 Con mồi - Ăn thực vật, chạy trốn</div>
-            <div class="legend-item">🌿 Thực vật - Nguồn thức ăn</div>
+        
+        <div class="controls">
+            <button onclick="addApex()">🦈 + Siêu thú</button>
+            <button onclick="addPredator()">🐟 + Thú săn</button>
+            <button onclick="addPrey()">🐠 + Con mồi</button>
+            <button onclick="addJellyfish()">🎐 + Sứa</button>
+            <button onclick="addFood()">🌿 + Thức ăn</button>
+            <button onclick="togglePause()" id="pauseBtn">⏸️ Dừng</button>
+            <button onclick="resetEcosystem()">🔄 Reset</button>
+            <button onclick="toggleNight()">🌙 Đêm/Ngày</button>
+        </div>
+        
+        <div class="speed-control">
+            <button class="speed-btn" onclick="setSpeed(0.5)">½×</button>
+            <button class="speed-btn active" onclick="setSpeed(1)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(2)">2×</button>
+            <button class="speed-btn" onclick="setSpeed(3)">3×</button>
+        </div>
+        
+        <div class="event-log">
+            <h4>📜 Sự kiện</h4>
+            <div class="event-list" id="eventList"></div>
         </div>
     </div>
 
@@ -181,255 +399,594 @@
         // ==================== CANVAS SETUP ====================
         const canvas = document.getElementById('ecosystem');
         const ctx = canvas.getContext('2d');
-        canvas.width = 1200;
-        canvas.height = 700;
+        const graphCanvas = document.getElementById('populationGraph');
+        const graphCtx = graphCanvas.getContext('2d');
+        
+        canvas.width = 1300;
+        canvas.height = 750;
+        graphCanvas.width = 186;
+        graphCanvas.height = 60;
         
         let isPaused = false;
-        let generation = 1;
+        let isNight = false;
+        let gameSpeed = 1;
         let time = 0;
+        let simulationTime = 0;
         
-        // ==================== ENTITY CLASSES ====================
+        // Population history for graph
+        const populationHistory = {
+            apex: [],
+            predators: [],
+            prey: [],
+            jellyfish: [],
+            plants: []
+        };
+        const maxHistoryLength = 200;
         
-        // Base Entity Class
-        class Entity {
-            constructor(x, y) {
+        // Event log
+        const events = [];
+        const maxEvents = 20;
+        
+        function addEvent(text, type) {
+            events.unshift({ text, type, time: simulationTime });
+            if (events.length > maxEvents) events.pop();
+            updateEventLog();
+        }
+        
+        function updateEventLog() {
+            const list = document.getElementById('eventList');
+            list.innerHTML = events.map(e => 
+                `<div class="event ${e.type}">${formatTime(e.time)} - ${e.text}</div>`
+            ).join('');
+        }
+        
+        function formatTime(t) {
+            const mins = Math.floor(t / 3600);
+            const secs = Math.floor((t % 3600) / 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // ==================== VECTOR UTILITIES ====================
+        class Vector {
+            constructor(x = 0, y = 0) {
                 this.x = x;
                 this.y = y;
-                this.vx = 0;
-                this.vy = 0;
+            }
+            
+            add(v) { return new Vector(this.x + v.x, this.y + v.y); }
+            sub(v) { return new Vector(this.x - v.x, this.y - v.y); }
+            mult(n) { return new Vector(this.x * n, this.y * n); }
+            div(n) { return n !== 0 ? new Vector(this.x / n, this.y / n) : new Vector(); }
+            mag() { return Math.sqrt(this.x * this.x + this.y * this.y); }
+            normalize() { const m = this.mag(); return m > 0 ? this.div(m) : new Vector(); }
+            limit(max) { const m = this.mag(); return m > max ? this.normalize().mult(max) : this; }
+            dist(v) { return this.sub(v).mag(); }
+            heading() { return Math.atan2(this.y, this.x); }
+            copy() { return new Vector(this.x, this.y); }
+            
+            static random() {
+                const angle = Math.random() * Math.PI * 2;
+                return new Vector(Math.cos(angle), Math.sin(angle));
+            }
+        }
+        
+        // ==================== BASE ENTITY ====================
+        class Entity {
+            constructor(x, y) {
+                this.pos = new Vector(x, y);
+                this.vel = Vector.random().mult(Math.random() * 2);
+                this.acc = new Vector();
                 this.energy = 100;
                 this.maxEnergy = 100;
                 this.age = 0;
-                this.maxAge = 1000 + Math.random() * 500;
+                this.maxAge = 2000 + Math.random() * 1000;
                 this.dead = false;
+                this.size = 10;
+                this.maxSpeed = 3;
+                this.maxForce = 0.1;
             }
             
-            // Tính khoảng cách đến thực thể khác
-            distanceTo(other) {
-                const dx = other.x - this.x;
-                const dy = other.y - this.y;
-                return Math.sqrt(dx * dx + dy * dy);
+            applyForce(force) {
+                this.acc = this.acc.add(force);
             }
             
-            // Tìm thực thể gần nhất trong danh sách
-            findNearest(entities) {
+            seek(target) {
+                const desired = target.sub(this.pos).normalize().mult(this.maxSpeed);
+                const steer = desired.sub(this.vel).limit(this.maxForce);
+                return steer;
+            }
+            
+            flee(target) {
+                return this.seek(target).mult(-1);
+            }
+            
+            arrive(target, slowRadius = 100) {
+                const desired = target.sub(this.pos);
+                const d = desired.mag();
+                let speed = this.maxSpeed;
+                if (d < slowRadius) {
+                    speed = (d / slowRadius) * this.maxSpeed;
+                }
+                const steer = desired.normalize().mult(speed).sub(this.vel).limit(this.maxForce);
+                return steer;
+            }
+            
+            wander() {
+                const wanderR = 25;
+                const wanderD = 80;
+                const change = 0.3;
+                
+                this.wanderTheta = (this.wanderTheta || 0) + (Math.random() - 0.5) * change;
+                
+                const circlePos = this.vel.copy().normalize().mult(wanderD).add(this.pos);
+                const h = this.vel.heading();
+                const circleOffset = new Vector(
+                    wanderR * Math.cos(this.wanderTheta + h),
+                    wanderR * Math.sin(this.wanderTheta + h)
+                );
+                
+                return this.seek(circlePos.add(circleOffset));
+            }
+            
+            separate(entities, desiredSep) {
+                let steer = new Vector();
+                let count = 0;
+                
+                for (const other of entities) {
+                    const d = this.pos.dist(other.pos);
+                    if (d > 0 && d < desiredSep && !other.dead) {
+                        const diff = this.pos.sub(other.pos).normalize().div(d);
+                        steer = steer.add(diff);
+                        count++;
+                    }
+                }
+                
+                if (count > 0) {
+                    steer = steer.div(count).normalize().mult(this.maxSpeed).sub(this.vel).limit(this.maxForce);
+                }
+                return steer;
+            }
+            
+            align(entities, neighborDist) {
+                let sum = new Vector();
+                let count = 0;
+                
+                for (const other of entities) {
+                    const d = this.pos.dist(other.pos);
+                    if (d > 0 && d < neighborDist && !other.dead) {
+                        sum = sum.add(other.vel);
+                        count++;
+                    }
+                }
+                
+                if (count > 0) {
+                    sum = sum.div(count).normalize().mult(this.maxSpeed);
+                    return sum.sub(this.vel).limit(this.maxForce);
+                }
+                return new Vector();
+            }
+            
+            cohesion(entities, neighborDist) {
+                let sum = new Vector();
+                let count = 0;
+                
+                for (const other of entities) {
+                    const d = this.pos.dist(other.pos);
+                    if (d > 0 && d < neighborDist && !other.dead) {
+                        sum = sum.add(other.pos);
+                        count++;
+                    }
+                }
+                
+                if (count > 0) {
+                    sum = sum.div(count);
+                    return this.seek(sum);
+                }
+                return new Vector();
+            }
+            
+            boundaries() {
+                const margin = 50;
+                const turn = 0.5;
+                let desired = null;
+                
+                if (this.pos.x < margin) desired = new Vector(this.maxSpeed, this.vel.y);
+                else if (this.pos.x > canvas.width - margin) desired = new Vector(-this.maxSpeed, this.vel.y);
+                
+                if (this.pos.y < margin) desired = new Vector(this.vel.x, this.maxSpeed);
+                else if (this.pos.y > canvas.height - margin) desired = new Vector(this.vel.x, -this.maxSpeed);
+                
+                if (desired) {
+                    desired = desired.normalize().mult(this.maxSpeed);
+                    return desired.sub(this.vel).limit(this.maxForce * 2);
+                }
+                return new Vector();
+            }
+            
+            updatePhysics() {
+                this.vel = this.vel.add(this.acc).limit(this.maxSpeed);
+                this.pos = this.pos.add(this.vel.mult(gameSpeed));
+                this.acc = new Vector();
+                
+                // Hard boundaries
+                this.pos.x = Math.max(20, Math.min(canvas.width - 20, this.pos.x));
+                this.pos.y = Math.max(20, Math.min(canvas.height - 20, this.pos.y));
+            }
+            
+            findNearest(entities, maxDist = Infinity) {
                 let nearest = null;
-                let minDist = Infinity;
-                for (const entity of entities) {
-                    if (entity === this || entity.dead) continue;
-                    const dist = this.distanceTo(entity);
-                    if (dist < minDist) {
-                        minDist = dist;
-                        nearest = entity;
+                let minDist = maxDist;
+                
+                for (const e of entities) {
+                    if (e === this || e.dead) continue;
+                    const d = this.pos.dist(e.pos);
+                    if (d < minDist) {
+                        minDist = d;
+                        nearest = e;
                     }
                 }
                 return { entity: nearest, distance: minDist };
             }
             
-            // Di chuyển về phía mục tiêu
-            moveToward(target, speed) {
-                const dx = target.x - this.x;
-                const dy = target.y - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist > 0) {
-                    this.vx = (dx / dist) * speed;
-                    this.vy = (dy / dist) * speed;
-                }
+            drawGlow(ctx, color, radius) {
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+                gradient.addColorStop(0, color);
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius, 0, Math.PI * 2);
+                ctx.fill();
             }
             
-            // Chạy trốn khỏi mục tiêu
-            moveAwayFrom(target, speed) {
-                const dx = this.x - target.x;
-                const dy = this.y - target.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist > 0) {
-                    this.vx = (dx / dist) * speed;
-                    this.vy = (dy / dist) * speed;
-                }
-            }
-            
-            // Di chuyển ngẫu nhiên (lang thang)
-            wander(speed) {
-                this.vx += (Math.random() - 0.5) * 0.5;
-                this.vy += (Math.random() - 0.5) * 0.5;
-                const currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-                if (currentSpeed > speed) {
-                    this.vx = (this.vx / currentSpeed) * speed;
-                    this.vy = (this.vy / currentSpeed) * speed;
-                }
-            }
-            
-            // Cập nhật vị trí và giữ trong canvas
-            updatePosition() {
-                this.x += this.vx;
-                this.y += this.vy;
+            drawEnergyBar(ctx, width, height, yOffset) {
+                const x = -width / 2;
+                const y = -this.size - yOffset;
                 
-                // Bounce off walls
-                const margin = 20;
-                if (this.x < margin) { this.x = margin; this.vx *= -0.8; }
-                if (this.x > canvas.width - margin) { this.x = canvas.width - margin; this.vx *= -0.8; }
-                if (this.y < margin) { this.y = margin; this.vy *= -0.8; }
-                if (this.y > canvas.height - margin) { this.y = canvas.height - margin; this.vy *= -0.8; }
+                ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                ctx.roundRect(x - 1, y - 1, width + 2, height + 2, 2);
+                ctx.fill();
                 
-                // Friction
-                this.vx *= 0.98;
-                this.vy *= 0.98;
+                const percent = Math.max(0, this.energy / this.maxEnergy);
+                const hue = percent * 120;
+                
+                const gradient = ctx.createLinearGradient(x, y, x + width, y);
+                gradient.addColorStop(0, `hsl(${hue}, 100%, 40%)`);
+                gradient.addColorStop(1, `hsl(${hue}, 100%, 60%)`);
+                ctx.fillStyle = gradient;
+                ctx.roundRect(x, y, width * percent, height, 2);
+                ctx.fill();
             }
         }
         
-        // ==================== PREDATOR (Kẻ săn mồi) ====================
-        class Predator extends Entity {
+        // ==================== APEX PREDATOR (Siêu thú săn) ====================
+        class ApexPredator extends Entity {
             constructor(x, y) {
                 super(x, y);
-                this.size = 18 + Math.random() * 8;
-                this.speed = 2.5 + Math.random() * 0.8;
-                this.viewRange = 200;
-                this.energy = 80;
-                this.maxEnergy = 120;
-                this.reproductionThreshold = 100;
-                this.hue = 350 + Math.random() * 20; // Red-ish
-                this.tailPhase = Math.random() * Math.PI * 2;
-                this.eyeDirection = 0;
+                this.size = 35 + Math.random() * 10;
+                this.maxSpeed = 3.5;
+                this.maxForce = 0.08;
+                this.viewRange = 350;
+                this.energy = 150;
+                this.maxEnergy = 200;
+                this.maxAge = 5000;
+                this.hue = Math.random() * 20;
+                this.phase = Math.random() * Math.PI * 2;
+                this.scars = Math.floor(Math.random() * 3);
             }
             
-            update(preyList, predatorList) {
-                if (this.dead) return;
+            update(predators, preys, jellies) {
+                if (this.dead) return null;
                 
-                this.age++;
-                this.energy -= 0.15; // Tiêu hao năng lượng
-                this.tailPhase += 0.15;
+                this.age += gameSpeed;
+                this.energy -= 0.05 * gameSpeed;
+                this.phase += 0.08 * gameSpeed;
                 
-                // Chết nếu hết năng lượng hoặc quá già
                 if (this.energy <= 0 || this.age > this.maxAge) {
                     this.dead = true;
-                    return;
+                    addEvent('Siêu thú săn đã chết', 'death');
+                    return null;
                 }
                 
-                // AI: Tìm con mồi gần nhất
-                const { entity: nearestPrey, distance } = this.findNearest(preyList);
+                // AI Behavior
+                const { entity: nearestPrey, distance: preyDist } = this.findNearest([...predators, ...preys], this.viewRange);
                 
-                if (nearestPrey && distance < this.viewRange) {
-                    // Săn đuổi con mồi
-                    this.moveToward(nearestPrey, this.speed * 1.2);
-                    this.eyeDirection = Math.atan2(nearestPrey.y - this.y, nearestPrey.x - this.x);
+                if (nearestPrey && preyDist < this.viewRange) {
+                    const huntForce = this.seek(nearestPrey.pos).mult(1.5);
+                    this.applyForce(huntForce);
                     
-                    // Ăn con mồi nếu đủ gần
-                    if (distance < this.size + nearestPrey.size) {
+                    if (preyDist < this.size + nearestPrey.size) {
                         nearestPrey.dead = true;
-                        this.energy = Math.min(this.maxEnergy, this.energy + 40);
+                        this.energy = Math.min(this.maxEnergy, this.energy + 60);
+                        addEvent('Siêu thú săn bắt được mồi!', 'hunt');
                     }
                 } else {
-                    // Lang thang khi không thấy mồi
-                    this.wander(this.speed * 0.6);
-                    this.eyeDirection += (Math.atan2(this.vy, this.vx) - this.eyeDirection) * 0.1;
+                    this.applyForce(this.wander());
                 }
                 
-                this.updatePosition();
+                this.applyForce(this.boundaries());
+                this.updatePhysics();
                 
-                // Sinh sản khi đủ năng lượng
-                if (this.energy > this.reproductionThreshold && Math.random() < 0.002) {
-                    this.energy -= 40;
-                    return this.reproduce();
+                // Reproduction
+                if (this.energy > 160 && Math.random() < 0.0005 * gameSpeed) {
+                    this.energy -= 80;
+                    addEvent('Siêu thú săn mới sinh ra!', 'birth');
+                    return new ApexPredator(
+                        this.pos.x + (Math.random() - 0.5) * 50,
+                        this.pos.y + (Math.random() - 0.5) * 50
+                    );
                 }
                 
                 return null;
             }
             
-            reproduce() {
-                generation++;
-                const offspring = new Predator(
-                    this.x + (Math.random() - 0.5) * 40,
-                    this.y + (Math.random() - 0.5) * 40
-                );
-                offspring.energy = 50;
-                return offspring;
-            }
-            
             draw(ctx) {
                 if (this.dead) return;
                 
-                const angle = Math.atan2(this.vy, this.vx);
                 ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(angle);
+                ctx.translate(this.pos.x, this.pos.y);
+                ctx.rotate(this.vel.heading());
                 
-                // Glow effect
-                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 2);
-                gradient.addColorStop(0, `hsla(${this.hue}, 100%, 50%, 0.3)`);
-                gradient.addColorStop(1, 'transparent');
-                ctx.fillStyle = gradient;
+                // Glow
+                this.drawGlow(ctx, `hsla(${this.hue}, 100%, 50%, 0.15)`, this.size * 2.5);
+                
+                const tailWave = Math.sin(this.phase) * 0.25;
+                
+                // Main body (orca-like)
+                const bodyGradient = ctx.createLinearGradient(-this.size, -this.size * 0.5, this.size, this.size * 0.5);
+                bodyGradient.addColorStop(0, '#1a1a2e');
+                bodyGradient.addColorStop(0.4, '#2d2d44');
+                bodyGradient.addColorStop(0.6, '#1a1a2e');
+                bodyGradient.addColorStop(1, '#0d0d1a');
+                
+                ctx.fillStyle = bodyGradient;
                 ctx.beginPath();
-                ctx.arc(0, 0, this.size * 2, 0, Math.PI * 2);
+                ctx.moveTo(this.size * 1.1, 0);
+                ctx.bezierCurveTo(this.size * 0.7, -this.size * 0.5, -this.size * 0.3, -this.size * 0.55, -this.size * 0.7, -this.size * 0.25);
+                ctx.bezierCurveTo(-this.size * 0.9, 0, -this.size * 0.9, 0, -this.size * 0.7, this.size * 0.25);
+                ctx.bezierCurveTo(-this.size * 0.3, this.size * 0.55, this.size * 0.7, this.size * 0.5, this.size * 1.1, 0);
                 ctx.fill();
                 
-                // Body (shark-like)
-                ctx.fillStyle = `hsl(${this.hue}, 80%, 45%)`;
+                // White patch
+                ctx.fillStyle = 'rgba(220, 230, 240, 0.9)';
                 ctx.beginPath();
-                ctx.moveTo(this.size, 0);
-                ctx.quadraticCurveTo(this.size * 0.3, -this.size * 0.5, -this.size * 0.8, -this.size * 0.3);
-                ctx.quadraticCurveTo(-this.size, 0, -this.size * 0.8, this.size * 0.3);
-                ctx.quadraticCurveTo(this.size * 0.3, this.size * 0.5, this.size, 0);
+                ctx.ellipse(this.size * 0.2, this.size * 0.15, this.size * 0.4, this.size * 0.2, 0.2, 0, Math.PI * 2);
                 ctx.fill();
                 
-                // Tail (animated)
-                const tailWave = Math.sin(this.tailPhase) * 0.3;
-                ctx.fillStyle = `hsl(${this.hue}, 70%, 40%)`;
+                // Eye patch (white)
+                ctx.fillStyle = 'rgba(240, 245, 250, 0.95)';
                 ctx.beginPath();
-                ctx.moveTo(-this.size * 0.6, 0);
-                ctx.quadraticCurveTo(-this.size * 1.2, this.size * tailWave, -this.size * 1.5, -this.size * 0.4 + this.size * tailWave);
-                ctx.quadraticCurveTo(-this.size * 1.2, this.size * tailWave, -this.size * 1.5, this.size * 0.4 + this.size * tailWave);
-                ctx.quadraticCurveTo(-this.size * 1.2, this.size * tailWave, -this.size * 0.6, 0);
+                ctx.ellipse(this.size * 0.55, -this.size * 0.18, this.size * 0.18, this.size * 0.1, 0.3, 0, Math.PI * 2);
                 ctx.fill();
                 
                 // Dorsal fin
-                ctx.fillStyle = `hsl(${this.hue}, 85%, 35%)`;
+                ctx.fillStyle = '#1a1a2e';
                 ctx.beginPath();
-                ctx.moveTo(this.size * 0.1, -this.size * 0.3);
-                ctx.lineTo(-this.size * 0.3, -this.size * 0.8);
-                ctx.lineTo(-this.size * 0.5, -this.size * 0.3);
+                ctx.moveTo(this.size * 0.1, -this.size * 0.5);
+                ctx.quadraticCurveTo(0, -this.size * 1.2, -this.size * 0.4, -this.size * 0.5);
+                ctx.quadraticCurveTo(-this.size * 0.2, -this.size * 0.55, this.size * 0.1, -this.size * 0.5);
+                ctx.fill();
+                
+                // Tail
+                ctx.fillStyle = '#1a1a2e';
+                ctx.beginPath();
+                ctx.moveTo(-this.size * 0.7, 0);
+                ctx.quadraticCurveTo(-this.size * 1.1, this.size * tailWave * 0.5, -this.size * 1.4, -this.size * 0.35 + this.size * tailWave);
+                ctx.quadraticCurveTo(-this.size * 1.0, this.size * tailWave * 0.3, -this.size * 1.4, this.size * 0.35 + this.size * tailWave);
+                ctx.quadraticCurveTo(-this.size * 1.1, this.size * tailWave * 0.5, -this.size * 0.7, 0);
+                ctx.fill();
+                
+                // Pectoral fins
+                ctx.fillStyle = '#1a1a2e';
+                ctx.beginPath();
+                ctx.moveTo(this.size * 0.3, this.size * 0.3);
+                ctx.quadraticCurveTo(this.size * 0.1, this.size * 0.7, -this.size * 0.2, this.size * 0.5);
+                ctx.quadraticCurveTo(0, this.size * 0.35, this.size * 0.3, this.size * 0.3);
                 ctx.fill();
                 
                 // Eye
                 ctx.fillStyle = '#fff';
                 ctx.beginPath();
-                ctx.arc(this.size * 0.5, -this.size * 0.15, this.size * 0.15, 0, Math.PI * 2);
+                ctx.arc(this.size * 0.65, -this.size * 0.12, this.size * 0.08, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.fillStyle = '#111';
                 ctx.beginPath();
-                ctx.arc(this.size * 0.55, -this.size * 0.15, this.size * 0.08, 0, Math.PI * 2);
+                ctx.arc(this.size * 0.68, -this.size * 0.12, this.size * 0.04, 0, Math.PI * 2);
                 ctx.fill();
                 
-                // Teeth indication
-                ctx.strokeStyle = '#fff';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                for (let i = 0; i < 4; i++) {
-                    const tx = this.size * 0.7 + i * 3;
-                    ctx.moveTo(tx, this.size * 0.1);
-                    ctx.lineTo(tx + 2, this.size * 0.2);
-                    ctx.lineTo(tx + 4, this.size * 0.1);
+                // Scars
+                ctx.strokeStyle = 'rgba(100, 100, 120, 0.5)';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < this.scars; i++) {
+                    ctx.beginPath();
+                    const sx = (Math.random() - 0.3) * this.size;
+                    const sy = (Math.random() - 0.5) * this.size * 0.5;
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(sx + 15, sy + 5);
+                    ctx.stroke();
                 }
+                
+                // Teeth hint
+                ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                for (let i = 0; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.size * 0.9 + i * 4, this.size * 0.05);
+                    ctx.lineTo(this.size * 0.92 + i * 4, this.size * 0.12);
+                    ctx.lineTo(this.size * 0.94 + i * 4, this.size * 0.05);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+                
+                ctx.save();
+                ctx.translate(this.pos.x, this.pos.y);
+                this.drawEnergyBar(ctx, this.size * 1.8, 5, 15);
+                ctx.restore();
+            }
+        }
+        
+        // ==================== PREDATOR (Thú săn mồi) ====================
+        class Predator extends Entity {
+            constructor(x, y) {
+                super(x, y);
+                this.size = 20 + Math.random() * 8;
+                this.maxSpeed = 3.2;
+                this.maxForce = 0.12;
+                this.viewRange = 220;
+                this.energy = 90;
+                this.maxEnergy = 130;
+                this.hue = 15 + Math.random() * 25;
+                this.phase = Math.random() * Math.PI * 2;
+                this.stripeCount = 3 + Math.floor(Math.random() * 3);
+            }
+            
+            update(apexList, preyList, predatorList) {
+                if (this.dead) return null;
+                
+                this.age += gameSpeed;
+                this.energy -= 0.1 * gameSpeed;
+                this.phase += 0.12 * gameSpeed;
+                
+                if (this.energy <= 0 || this.age > this.maxAge) {
+                    this.dead = true;
+                    addEvent('Thú săn đã chết', 'death');
+                    return null;
+                }
+                
+                // Check for apex predators - RUN!
+                const { entity: nearestApex, distance: apexDist } = this.findNearest(apexList, this.viewRange);
+                
+                if (nearestApex && apexDist < this.viewRange * 0.8) {
+                    // Flee from apex
+                    this.applyForce(this.flee(nearestApex.pos).mult(2));
+                } else {
+                    // Hunt prey
+                    const { entity: nearestPrey, distance: preyDist } = this.findNearest(preyList, this.viewRange);
+                    
+                    if (nearestPrey) {
+                        this.applyForce(this.seek(nearestPrey.pos).mult(1.3));
+                        
+                        if (preyDist < this.size + nearestPrey.size) {
+                            nearestPrey.dead = true;
+                            this.energy = Math.min(this.maxEnergy, this.energy + 45);
+                            addEvent('Thú săn bắt được cá nhỏ', 'hunt');
+                        }
+                    } else {
+                        this.applyForce(this.wander());
+                    }
+                }
+                
+                // Separation from other predators
+                this.applyForce(this.separate(predatorList, this.size * 3));
+                this.applyForce(this.boundaries());
+                this.updatePhysics();
+                
+                // Reproduction
+                if (this.energy > 110 && Math.random() < 0.001 * gameSpeed) {
+                    this.energy -= 50;
+                    addEvent('Thú săn mới sinh ra', 'birth');
+                    return new Predator(
+                        this.pos.x + (Math.random() - 0.5) * 40,
+                        this.pos.y + (Math.random() - 0.5) * 40
+                    );
+                }
+                
+                return null;
+            }
+            
+            draw(ctx) {
+                if (this.dead) return;
+                
+                ctx.save();
+                ctx.translate(this.pos.x, this.pos.y);
+                ctx.rotate(this.vel.heading());
+                
+                this.drawGlow(ctx, `hsla(${this.hue}, 100%, 50%, 0.2)`, this.size * 2);
+                
+                const tailWave = Math.sin(this.phase) * 0.3;
+                
+                // Body gradient
+                const bodyGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                bodyGrad.addColorStop(0, `hsl(${this.hue}, 90%, 55%)`);
+                bodyGrad.addColorStop(0.7, `hsl(${this.hue}, 85%, 45%)`);
+                bodyGrad.addColorStop(1, `hsl(${this.hue}, 80%, 35%)`);
+                
+                // Main body
+                ctx.fillStyle = bodyGrad;
+                ctx.beginPath();
+                ctx.moveTo(this.size * 1.0, 0);
+                ctx.bezierCurveTo(this.size * 0.6, -this.size * 0.45, -this.size * 0.3, -this.size * 0.4, -this.size * 0.7, 0);
+                ctx.bezierCurveTo(-this.size * 0.3, this.size * 0.4, this.size * 0.6, this.size * 0.45, this.size * 1.0, 0);
+                ctx.fill();
+                
+                // Stripes
+                ctx.strokeStyle = `hsla(${this.hue + 10}, 70%, 30%, 0.4)`;
+                ctx.lineWidth = 2;
+                for (let i = 0; i < this.stripeCount; i++) {
+                    const x = -this.size * 0.3 + i * (this.size * 0.35);
+                    ctx.beginPath();
+                    ctx.moveTo(x, -this.size * 0.25);
+                    ctx.quadraticCurveTo(x + 3, 0, x, this.size * 0.25);
+                    ctx.stroke();
+                }
+                
+                // Dorsal fin
+                ctx.fillStyle = `hsl(${this.hue}, 85%, 40%)`;
+                ctx.beginPath();
+                ctx.moveTo(this.size * 0.1, -this.size * 0.35);
+                ctx.lineTo(-this.size * 0.15, -this.size * 0.7);
+                ctx.lineTo(-this.size * 0.35, -this.size * 0.35);
+                ctx.fill();
+                
+                // Tail
+                ctx.fillStyle = `hsl(${this.hue}, 80%, 40%)`;
+                ctx.beginPath();
+                ctx.moveTo(-this.size * 0.6, 0);
+                ctx.quadraticCurveTo(-this.size * 1.0, tailWave * this.size, -this.size * 1.2, -this.size * 0.3 + tailWave * this.size);
+                ctx.lineTo(-this.size * 1.3, tailWave * this.size);
+                ctx.lineTo(-this.size * 1.2, this.size * 0.3 + tailWave * this.size);
+                ctx.quadraticCurveTo(-this.size * 1.0, tailWave * this.size, -this.size * 0.6, 0);
+                ctx.fill();
+                
+                // Pectoral fin
+                ctx.fillStyle = `hsl(${this.hue}, 75%, 45%)`;
+                ctx.beginPath();
+                ctx.moveTo(this.size * 0.2, this.size * 0.25);
+                ctx.quadraticCurveTo(0, this.size * 0.5, -this.size * 0.25, this.size * 0.35);
+                ctx.quadraticCurveTo(-this.size * 0.1, this.size * 0.2, this.size * 0.2, this.size * 0.25);
+                ctx.fill();
+                
+                // Eye
+                ctx.fillStyle = '#ffeecc';
+                ctx.beginPath();
+                ctx.arc(this.size * 0.55, -this.size * 0.1, this.size * 0.12, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pupil
+                ctx.fillStyle = '#1a1a1a';
+                ctx.beginPath();
+                ctx.arc(this.size * 0.58, -this.size * 0.1, this.size * 0.06, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Eye shine
+                ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                ctx.beginPath();
+                ctx.arc(this.size * 0.52, -this.size * 0.13, this.size * 0.03, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Mouth line
+                ctx.strokeStyle = `hsl(${this.hue}, 70%, 30%)`;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(this.size * 0.9, 0);
+                ctx.quadraticCurveTo(this.size * 0.75, this.size * 0.08, this.size * 0.6, this.size * 0.05);
                 ctx.stroke();
                 
                 ctx.restore();
                 
-                // Energy bar
-                this.drawEnergyBar(ctx);
-            }
-            
-            drawEnergyBar(ctx) {
-                const barWidth = this.size * 1.5;
-                const barHeight = 4;
-                const x = this.x - barWidth / 2;
-                const y = this.y - this.size - 12;
-                
-                ctx.fillStyle = 'rgba(0,0,0,0.5)';
-                ctx.fillRect(x, y, barWidth, barHeight);
-                
-                const energyPercent = this.energy / this.maxEnergy;
-                const hue = energyPercent * 120; // Red to green
-                ctx.fillStyle = `hsl(${hue}, 100%, 50%)`;
-                ctx.fillRect(x, y, barWidth * energyPercent, barHeight);
+                ctx.save();
+                ctx.translate(this.pos.x, this.pos.y);
+                this.drawEnergyBar(ctx, this.size * 1.5, 4, 12);
+                ctx.restore();
             }
         }
         
@@ -437,173 +994,295 @@
         class Prey extends Entity {
             constructor(x, y) {
                 super(x, y);
-                this.size = 10 + Math.random() * 5;
-                this.speed = 3 + Math.random() * 1;
-                this.viewRange = 150;
-                this.energy = 60;
-                this.maxEnergy = 80;
-                this.reproductionThreshold = 70;
-                this.hue = 120 + Math.random() * 40; // Green-cyan
-                this.bodyPhase = Math.random() * Math.PI * 2;
-                this.schoolingFactor = 0.3 + Math.random() * 0.4;
+                this.size = 12 + Math.random() * 6;
+                this.maxSpeed = 4;
+                this.maxForce = 0.2;
+                this.viewRange = 180;
+                this.energy = 70;
+                this.maxEnergy = 100;
+                this.hue = 140 + Math.random() * 60;
+                this.phase = Math.random() * Math.PI * 2;
+                this.sparkle = Math.random() < 0.3;
             }
             
-            update(predatorList, preyList, plantList) {
-                if (this.dead) return;
+            update(apexList, predatorList, preyList, plantList, jellyfishList) {
+                if (this.dead) return null;
                 
-                this.age++;
-                this.energy -= 0.08;
-                this.bodyPhase += 0.2;
+                this.age += gameSpeed;
+                this.energy -= 0.06 * gameSpeed;
+                this.phase += 0.18 * gameSpeed;
                 
                 if (this.energy <= 0 || this.age > this.maxAge) {
                     this.dead = true;
-                    return;
+                    return null;
                 }
                 
-                // AI: Tìm kẻ săn mồi gần nhất
-                const { entity: nearestPredator, distance: predatorDist } = this.findNearest(predatorList);
+                // Danger check - apex and predators
+                const dangers = [...apexList, ...predatorList];
+                const { entity: nearestDanger, distance: dangerDist } = this.findNearest(dangers, this.viewRange);
                 
-                // AI: Tìm thức ăn gần nhất
-                const { entity: nearestPlant, distance: plantDist } = this.findNearest(plantList);
+                // Avoid jellyfish too
+                const { entity: nearestJelly, distance: jellyDist } = this.findNearest(jellyfishList, 60);
                 
-                // Ưu tiên 1: Chạy trốn nếu có kẻ săn gần
-                if (nearestPredator && predatorDist < this.viewRange) {
-                    this.moveAwayFrom(nearestPredator, this.speed * 1.5);
-                }
-                // Ưu tiên 2: Tìm thức ăn nếu đói
-                else if (nearestPlant && this.energy < this.maxEnergy * 0.8) {
-                    this.moveToward(nearestPlant, this.speed);
+                if (nearestDanger && dangerDist < this.viewRange * 0.7) {
+                    // FLEE!
+                    this.applyForce(this.flee(nearestDanger.pos).mult(2.5));
+                } else if (nearestJelly && jellyDist < 60) {
+                    this.applyForce(this.flee(nearestJelly.pos).mult(1.5));
+                } else {
+                    // Look for food
+                    const { entity: nearestPlant, distance: plantDist } = this.findNearest(plantList, 150);
                     
-                    if (plantDist < this.size + nearestPlant.size) {
-                        nearestPlant.dead = true;
-                        this.energy = Math.min(this.maxEnergy, this.energy + 25);
+                    if (nearestPlant && this.energy < this.maxEnergy * 0.7) {
+                        this.applyForce(this.seek(nearestPlant.pos));
+                        
+                        if (plantDist < this.size + nearestPlant.size) {
+                            nearestPlant.dead = true;
+                            this.energy = Math.min(this.maxEnergy, this.energy + 30);
+                        }
+                    } else {
+                        // Flocking behavior
+                        const sep = this.separate(preyList, this.size * 2.5).mult(1.5);
+                        const ali = this.align(preyList, 60).mult(1.0);
+                        const coh = this.cohesion(preyList, 80).mult(0.8);
+                        const wan = this.wander().mult(0.5);
+                        
+                        this.applyForce(sep);
+                        this.applyForce(ali);
+                        this.applyForce(coh);
+                        this.applyForce(wan);
                     }
                 }
-                // Ưu tiên 3: Bầy đàn - di chuyển cùng đồng loại
-                else {
-                    this.schoolBehavior(preyList);
-                    this.wander(this.speed * 0.5);
-                }
                 
-                this.updatePosition();
+                this.applyForce(this.boundaries());
+                this.updatePhysics();
                 
-                // Sinh sản
-                if (this.energy > this.reproductionThreshold && Math.random() < 0.003) {
-                    this.energy -= 25;
-                    return this.reproduce();
+                // Reproduction
+                if (this.energy > 80 && Math.random() < 0.002 * gameSpeed) {
+                    this.energy -= 30;
+                    return new Prey(
+                        this.pos.x + (Math.random() - 0.5) * 30,
+                        this.pos.y + (Math.random() - 0.5) * 30
+                    );
                 }
                 
                 return null;
             }
             
-            schoolBehavior(preyList) {
-                let avgX = 0, avgY = 0, count = 0;
-                for (const prey of preyList) {
-                    if (prey === this || prey.dead) continue;
-                    const dist = this.distanceTo(prey);
-                    if (dist < 80) {
-                        avgX += prey.x;
-                        avgY += prey.y;
-                        count++;
-                    }
-                }
-                if (count > 0) {
-                    avgX /= count;
-                    avgY /= count;
-                    this.vx += (avgX - this.x) * 0.001 * this.schoolingFactor;
-                    this.vy += (avgY - this.y) * 0.001 * this.schoolingFactor;
-                }
-            }
-            
-            reproduce() {
-                generation++;
-                const offspring = new Prey(
-                    this.x + (Math.random() - 0.5) * 30,
-                    this.y + (Math.random() - 0.5) * 30
-                );
-                offspring.energy = 40;
-                return offspring;
-            }
-            
             draw(ctx) {
                 if (this.dead) return;
                 
-                const angle = Math.atan2(this.vy, this.vx);
                 ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(angle);
+                ctx.translate(this.pos.x, this.pos.y);
+                ctx.rotate(this.vel.heading());
                 
-                // Glow
-                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 1.5);
-                gradient.addColorStop(0, `hsla(${this.hue}, 100%, 60%, 0.2)`);
-                gradient.addColorStop(1, 'transparent');
-                ctx.fillStyle = gradient;
+                this.drawGlow(ctx, `hsla(${this.hue}, 100%, 60%, 0.15)`, this.size * 1.8);
+                
+                const bodyWave = Math.sin(this.phase) * 0.15;
+                const tailWave = Math.sin(this.phase * 1.5) * 0.35;
+                
+                // Body
+                const bodyGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                bodyGrad.addColorStop(0, `hsl(${this.hue}, 85%, 70%)`);
+                bodyGrad.addColorStop(0.6, `hsl(${this.hue}, 80%, 55%)`);
+                bodyGrad.addColorStop(1, `hsl(${this.hue}, 75%, 40%)`);
+                
+                ctx.fillStyle = bodyGrad;
                 ctx.beginPath();
-                ctx.arc(0, 0, this.size * 1.5, 0, Math.PI * 2);
+                ctx.ellipse(0, bodyWave * this.size, this.size, this.size * 0.45, 0, 0, Math.PI * 2);
                 ctx.fill();
                 
-                // Body (fish)
-                const bodyWave = Math.sin(this.bodyPhase) * 0.1;
-                ctx.fillStyle = `hsl(${this.hue}, 80%, 55%)`;
-                ctx.beginPath();
-                ctx.ellipse(0, bodyWave * this.size, this.size, this.size * 0.5, 0, 0, Math.PI * 2);
-                ctx.fill();
+                // Scales shimmer
+                if (this.sparkle) {
+                    ctx.fillStyle = `hsla(${this.hue + 30}, 100%, 80%, 0.4)`;
+                    for (let i = 0; i < 4; i++) {
+                        const sx = -this.size * 0.5 + i * this.size * 0.3;
+                        ctx.beginPath();
+                        ctx.arc(sx, bodyWave * this.size * 0.5, this.size * 0.08, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
                 
                 // Tail
-                const tailWave = Math.sin(this.bodyPhase) * 0.4;
-                ctx.fillStyle = `hsl(${this.hue}, 70%, 45%)`;
+                ctx.fillStyle = `hsl(${this.hue}, 75%, 50%)`;
                 ctx.beginPath();
-                ctx.moveTo(-this.size * 0.6, 0);
-                ctx.lineTo(-this.size * 1.3, -this.size * 0.4 + tailWave * this.size);
-                ctx.lineTo(-this.size * 1.3, this.size * 0.4 + tailWave * this.size);
-                ctx.closePath();
+                ctx.moveTo(-this.size * 0.7, 0);
+                ctx.quadraticCurveTo(-this.size * 1.0, tailWave * this.size, -this.size * 1.2, -this.size * 0.35 + tailWave * this.size);
+                ctx.lineTo(-this.size * 1.25, tailWave * this.size * 0.5);
+                ctx.lineTo(-this.size * 1.2, this.size * 0.35 + tailWave * this.size);
+                ctx.quadraticCurveTo(-this.size * 1.0, tailWave * this.size, -this.size * 0.7, 0);
                 ctx.fill();
                 
-                // Fin
-                ctx.fillStyle = `hsl(${this.hue}, 90%, 60%)`;
+                // Dorsal fin
+                ctx.fillStyle = `hsl(${this.hue}, 80%, 55%)`;
                 ctx.beginPath();
-                ctx.moveTo(0, -this.size * 0.4);
-                ctx.lineTo(-this.size * 0.3, -this.size * 0.8);
-                ctx.lineTo(-this.size * 0.5, -this.size * 0.4);
+                ctx.moveTo(0, -this.size * 0.4 + bodyWave * this.size);
+                ctx.lineTo(-this.size * 0.2, -this.size * 0.65 + bodyWave * this.size);
+                ctx.lineTo(-this.size * 0.4, -this.size * 0.4 + bodyWave * this.size);
                 ctx.fill();
                 
                 // Eye
                 ctx.fillStyle = '#fff';
                 ctx.beginPath();
-                ctx.arc(this.size * 0.5, -this.size * 0.1, this.size * 0.18, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#222';
-                ctx.beginPath();
-                ctx.arc(this.size * 0.55, -this.size * 0.1, this.size * 0.1, 0, Math.PI * 2);
+                ctx.arc(this.size * 0.5, -this.size * 0.05, this.size * 0.15, 0, Math.PI * 2);
                 ctx.fill();
                 
-                // Scales pattern
-                ctx.strokeStyle = `hsla(${this.hue}, 60%, 40%, 0.3)`;
-                ctx.lineWidth = 0.5;
-                for (let i = -2; i < 2; i++) {
+                ctx.fillStyle = '#111';
+                ctx.beginPath();
+                ctx.arc(this.size * 0.53, -this.size * 0.05, this.size * 0.08, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                ctx.beginPath();
+                ctx.arc(this.size * 0.48, -this.size * 0.08, this.size * 0.04, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.restore();
+                
+                ctx.save();
+                ctx.translate(this.pos.x, this.pos.y);
+                this.drawEnergyBar(ctx, this.size * 1.2, 3, 10);
+                ctx.restore();
+            }
+        }
+        
+        // ==================== JELLYFISH (Sứa) ====================
+        class Jellyfish extends Entity {
+            constructor(x, y) {
+                super(x, y);
+                this.size = 15 + Math.random() * 12;
+                this.maxSpeed = 1.2;
+                this.maxForce = 0.03;
+                this.energy = 200;
+                this.maxEnergy = 200;
+                this.maxAge = 4000;
+                this.hue = 260 + Math.random() * 60;
+                this.phase = Math.random() * Math.PI * 2;
+                this.tentacleCount = 5 + Math.floor(Math.random() * 4);
+                this.pulseRate = 0.03 + Math.random() * 0.02;
+            }
+            
+            update() {
+                if (this.dead) return null;
+                
+                this.age += gameSpeed;
+                this.energy -= 0.02 * gameSpeed;
+                this.phase += this.pulseRate * gameSpeed;
+                
+                if (this.energy <= 0 || this.age > this.maxAge) {
+                    this.dead = true;
+                    return null;
+                }
+                
+                // Jellyfish just drift and pulse
+                this.applyForce(this.wander().mult(0.5));
+                
+                // Gentle upward drift
+                this.applyForce(new Vector(0, -0.01));
+                
+                // Pulse movement
+                if (Math.sin(this.phase) > 0.9) {
+                    this.applyForce(new Vector(0, -0.3));
+                }
+                
+                this.applyForce(this.boundaries());
+                this.updatePhysics();
+                
+                // Reproduction
+                if (this.energy > 150 && Math.random() < 0.0003 * gameSpeed) {
+                    this.energy -= 60;
+                    return new Jellyfish(
+                        this.pos.x + (Math.random() - 0.5) * 50,
+                        this.pos.y + (Math.random() - 0.5) * 50
+                    );
+                }
+                
+                return null;
+            }
+            
+            draw(ctx) {
+                if (this.dead) return;
+                
+                ctx.save();
+                ctx.translate(this.pos.x, this.pos.y);
+                
+                const pulse = Math.sin(this.phase) * 0.2 + 0.8;
+                
+                // Glow
+                this.drawGlow(ctx, `hsla(${this.hue}, 80%, 60%, 0.25)`, this.size * 3);
+                
+                // Bell (dome)
+                const bellGrad = ctx.createRadialGradient(0, -this.size * 0.2, 0, 0, 0, this.size);
+                bellGrad.addColorStop(0, `hsla(${this.hue}, 70%, 80%, 0.9)`);
+                bellGrad.addColorStop(0.5, `hsla(${this.hue}, 80%, 60%, 0.7)`);
+                bellGrad.addColorStop(1, `hsla(${this.hue}, 85%, 40%, 0.5)`);
+                
+                ctx.fillStyle = bellGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size * pulse, this.size * 0.7 * pulse, 0, Math.PI, 0);
+                ctx.quadraticCurveTo(this.size * pulse * 0.5, this.size * 0.3, 0, this.size * 0.2);
+                ctx.quadraticCurveTo(-this.size * pulse * 0.5, this.size * 0.3, -this.size * pulse, 0);
+                ctx.fill();
+                
+                // Inner glow
+                ctx.fillStyle = `hsla(${this.hue}, 90%, 85%, 0.3)`;
+                ctx.beginPath();
+                ctx.ellipse(0, -this.size * 0.1, this.size * 0.5 * pulse, this.size * 0.3 * pulse, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Tentacles
+                ctx.strokeStyle = `hsla(${this.hue}, 75%, 65%, 0.6)`;
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                
+                for (let i = 0; i < this.tentacleCount; i++) {
+                    const angle = (i / this.tentacleCount) * Math.PI - Math.PI / 2;
+                    const startX = Math.cos(angle) * this.size * 0.6 * pulse;
+                    const startY = this.size * 0.15;
+                    
                     ctx.beginPath();
-                    ctx.arc(i * this.size * 0.25, 0, this.size * 0.15, 0, Math.PI);
+                    ctx.moveTo(startX, startY);
+                    
+                    let tx = startX;
+                    let ty = startY;
+                    const segments = 6;
+                    
+                    for (let j = 0; j < segments; j++) {
+                        const wave = Math.sin(this.phase * 2 + i + j * 0.5) * (8 + j * 2);
+                        tx += wave * 0.3;
+                        ty += this.size * 0.4;
+                        ctx.lineTo(tx, ty);
+                    }
+                    
+                    ctx.stroke();
+                    
+                    // Glow dots on tentacles
+                    if (Math.random() < 0.3) {
+                        ctx.fillStyle = `hsla(${this.hue + 30}, 100%, 80%, 0.8)`;
+                        ctx.beginPath();
+                        ctx.arc(tx, ty - this.size * 0.5, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                
+                // Oral arms (shorter, frilly tentacles)
+                ctx.strokeStyle = `hsla(${this.hue}, 70%, 70%, 0.5)`;
+                ctx.lineWidth = 3;
+                for (let i = 0; i < 4; i++) {
+                    const angle = (i / 4) * Math.PI * 0.6 - Math.PI * 0.3;
+                    const startX = Math.cos(angle) * this.size * 0.3;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(startX, this.size * 0.1);
+                    
+                    for (let j = 0; j < 3; j++) {
+                        const wave = Math.sin(this.phase * 3 + i * 2 + j) * 5;
+                        ctx.lineTo(startX + wave, this.size * (0.2 + j * 0.15));
+                    }
                     ctx.stroke();
                 }
                 
                 ctx.restore();
-                
-                // Energy bar
-                this.drawEnergyBar(ctx);
-            }
-            
-            drawEnergyBar(ctx) {
-                const barWidth = this.size * 1.2;
-                const barHeight = 3;
-                const x = this.x - barWidth / 2;
-                const y = this.y - this.size - 8;
-                
-                ctx.fillStyle = 'rgba(0,0,0,0.4)';
-                ctx.fillRect(x, y, barWidth, barHeight);
-                
-                const energyPercent = this.energy / this.maxEnergy;
-                ctx.fillStyle = `hsl(${120 * energyPercent}, 100%, 50%)`;
-                ctx.fillRect(x, y, barWidth * energyPercent, barHeight);
             }
         }
         
@@ -611,27 +1290,26 @@
         class Plant extends Entity {
             constructor(x, y) {
                 super(x, y);
-                this.size = 8 + Math.random() * 6;
+                this.size = 10 + Math.random() * 8;
                 this.energy = 100;
-                this.growthRate = 0.02 + Math.random() * 0.02;
-                this.hue = 80 + Math.random() * 40;
+                this.hue = 70 + Math.random() * 50;
                 this.phase = Math.random() * Math.PI * 2;
+                this.type = Math.floor(Math.random() * 3); // Different plant types
                 this.segments = 3 + Math.floor(Math.random() * 3);
             }
             
             update() {
                 if (this.dead) return null;
                 
-                this.age++;
-                this.phase += 0.03;
+                this.age += gameSpeed;
+                this.phase += 0.02 * gameSpeed;
                 
-                // Grow slightly
-                if (this.size < 20) {
-                    this.size += this.growthRate;
+                // Grow
+                if (this.size < 25) {
+                    this.size += 0.01 * gameSpeed;
                 }
                 
-                // Random death (old age)
-                if (this.age > 2000 && Math.random() < 0.001) {
+                if (this.age > 3000 && Math.random() < 0.0005 * gameSpeed) {
                     this.dead = true;
                 }
                 
@@ -642,136 +1320,225 @@
                 if (this.dead) return;
                 
                 ctx.save();
-                ctx.translate(this.x, this.y);
+                ctx.translate(this.pos.x, this.pos.y);
+                
+                const wave = Math.sin(this.phase + this.pos.x * 0.01) * 5;
                 
                 // Glow
-                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 2);
-                gradient.addColorStop(0, `hsla(${this.hue}, 100%, 50%, 0.15)`);
-                gradient.addColorStop(1, 'transparent');
-                ctx.fillStyle = gradient;
-                ctx.beginPath();
-                ctx.arc(0, 0, this.size * 2, 0, Math.PI * 2);
-                ctx.fill();
+                this.drawGlow(ctx, `hsla(${this.hue}, 100%, 50%, 0.12)`, this.size * 2);
                 
-                // Draw seaweed segments
-                const wave = Math.sin(this.phase) * 5;
-                for (let i = 0; i < this.segments; i++) {
-                    const segmentWave = Math.sin(this.phase + i * 0.5) * 3;
-                    const angle = (i / this.segments) * Math.PI - Math.PI / 2;
-                    
-                    ctx.fillStyle = `hsl(${this.hue + i * 10}, 70%, ${45 + i * 5}%)`;
-                    ctx.beginPath();
-                    
-                    const length = this.size * (1.5 - i * 0.2);
-                    const baseX = Math.cos(angle) * this.size * 0.3;
-                    const baseY = Math.sin(angle) * this.size * 0.3;
-                    
-                    ctx.moveTo(baseX, baseY);
-                    ctx.quadraticCurveTo(
-                        baseX + segmentWave,
-                        baseY - length * 0.5,
-                        baseX + wave * 0.5,
-                        baseY - length
-                    );
-                    ctx.quadraticCurveTo(
-                        baseX + this.size * 0.3 + segmentWave,
-                        baseY - length * 0.5,
-                        baseX + this.size * 0.2,
-                        baseY
-                    );
-                    ctx.fill();
+                if (this.type === 0) {
+                    // Seaweed
+                    for (let i = 0; i < this.segments; i++) {
+                        const segWave = Math.sin(this.phase + i * 0.8) * 4;
+                        const grad = ctx.createLinearGradient(0, 0, 0, -this.size * 2);
+                        grad.addColorStop(0, `hsl(${this.hue}, 70%, 35%)`);
+                        grad.addColorStop(1, `hsl(${this.hue + 20}, 80%, 50%)`);
+                        
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.moveTo(i * 6 - this.segments * 3, 0);
+                        ctx.quadraticCurveTo(
+                            i * 6 - this.segments * 3 + segWave,
+                            -this.size,
+                            i * 6 - this.segments * 3 + wave,
+                            -this.size * 1.8
+                        );
+                        ctx.quadraticCurveTo(
+                            i * 6 - this.segments * 3 + 4 + segWave,
+                            -this.size,
+                            i * 6 - this.segments * 3 + 4,
+                            0
+                        );
+                        ctx.fill();
+                    }
+                } else if (this.type === 1) {
+                    // Coral-like
+                    for (let i = 0; i < 5; i++) {
+                        const angle = (i / 5) * Math.PI - Math.PI / 2;
+                        const length = this.size * (0.8 + Math.sin(this.phase + i) * 0.2);
+                        
+                        ctx.fillStyle = `hsl(${this.hue + i * 10}, 75%, ${50 + i * 5}%)`;
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.quadraticCurveTo(
+                            Math.cos(angle) * length * 0.5 + wave * 0.3,
+                            Math.sin(angle) * length * 0.5,
+                            Math.cos(angle) * length,
+                            Math.sin(angle) * length
+                        );
+                        ctx.arc(
+                            Math.cos(angle) * length,
+                            Math.sin(angle) * length,
+                            4, 0, Math.PI * 2
+                        );
+                        ctx.fill();
+                    }
+                } else {
+                    // Bubble algae
+                    for (let i = 0; i < 6; i++) {
+                        const bx = Math.cos(i * 1.2) * this.size * 0.6;
+                        const by = Math.sin(i * 1.2) * this.size * 0.6 - this.size * 0.3;
+                        const bs = this.size * 0.35 + Math.sin(this.phase + i) * 2;
+                        
+                        const bubbleGrad = ctx.createRadialGradient(bx - 2, by - 2, 0, bx, by, bs);
+                        bubbleGrad.addColorStop(0, `hsla(${this.hue}, 80%, 70%, 0.9)`);
+                        bubbleGrad.addColorStop(0.7, `hsla(${this.hue}, 75%, 50%, 0.7)`);
+                        bubbleGrad.addColorStop(1, `hsla(${this.hue}, 70%, 35%, 0.5)`);
+                        
+                        ctx.fillStyle = bubbleGrad;
+                        ctx.beginPath();
+                        ctx.arc(bx + wave * 0.2, by, bs, 0, Math.PI * 2);
+                        ctx.fill();
+                        
+                        // Shine
+                        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                        ctx.beginPath();
+                        ctx.arc(bx - bs * 0.3 + wave * 0.2, by - bs * 0.3, bs * 0.2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
                 }
                 
-                // Center bulb
-                ctx.fillStyle = `hsl(${this.hue}, 80%, 50%)`;
+                // Root/base
+                ctx.fillStyle = `hsl(${this.hue - 20}, 50%, 30%)`;
                 ctx.beginPath();
-                ctx.arc(0, 0, this.size * 0.4, 0, Math.PI * 2);
+                ctx.ellipse(0, 2, this.size * 0.4, 4, 0, 0, Math.PI * 2);
                 ctx.fill();
-                
-                // Sparkle
-                if (Math.random() < 0.05) {
-                    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-                    ctx.beginPath();
-                    ctx.arc(
-                        (Math.random() - 0.5) * this.size,
-                        (Math.random() - 0.5) * this.size,
-                        2,
-                        0, Math.PI * 2
-                    );
-                    ctx.fill();
-                }
                 
                 ctx.restore();
             }
         }
         
-        // ==================== BUBBLE (Hiệu ứng bọt khí) ====================
+        // ==================== PARTICLE EFFECTS ====================
         class Bubble {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = canvas.height + 20;
-                this.size = 2 + Math.random() * 6;
+            constructor(x, y) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || canvas.height + 10;
+                this.size = 2 + Math.random() * 5;
                 this.speed = 0.5 + Math.random() * 1.5;
                 this.wobble = Math.random() * Math.PI * 2;
                 this.wobbleSpeed = 0.02 + Math.random() * 0.03;
+                this.opacity = 0.3 + Math.random() * 0.3;
             }
             
             update() {
-                this.y -= this.speed;
-                this.wobble += this.wobbleSpeed;
+                this.y -= this.speed * gameSpeed;
+                this.wobble += this.wobbleSpeed * gameSpeed;
                 this.x += Math.sin(this.wobble) * 0.5;
                 return this.y > -20;
             }
             
             draw(ctx) {
-                ctx.strokeStyle = 'rgba(150, 220, 255, 0.4)';
+                ctx.strokeStyle = `rgba(150, 220, 255, ${this.opacity})`;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.stroke();
                 
-                // Highlight
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity * 0.5})`;
                 ctx.beginPath();
-                ctx.arc(this.x - this.size * 0.3, this.y - this.size * 0.3, this.size * 0.3, 0, Math.PI * 2);
+                ctx.arc(this.x - this.size * 0.3, this.y - this.size * 0.3, this.size * 0.25, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = (Math.random() - 0.5) * 3;
+                this.life = 1;
+                this.decay = 0.02 + Math.random() * 0.02;
+                this.size = 2 + Math.random() * 3;
+                this.color = color;
+            }
+            
+            update() {
+                this.x += this.vx * gameSpeed;
+                this.y += this.vy * gameSpeed;
+                this.life -= this.decay * gameSpeed;
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                return this.life > 0;
+            }
+            
+            draw(ctx) {
+                ctx.fillStyle = this.color.replace(')', `, ${this.life})`).replace('hsl', 'hsla');
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
                 ctx.fill();
             }
         }
         
         // ==================== ECOSYSTEM MANAGER ====================
+        let apexPredators = [];
         let predators = [];
         let preys = [];
+        let jellyfish = [];
         let plants = [];
         let bubbles = [];
+        let particles = [];
         
         function initEcosystem() {
+            apexPredators = [];
             predators = [];
             preys = [];
+            jellyfish = [];
             plants = [];
             bubbles = [];
-            generation = 1;
+            particles = [];
+            simulationTime = 0;
+            events.length = 0;
+            
+            // Clear history
+            Object.keys(populationHistory).forEach(k => populationHistory[k] = []);
             
             // Spawn initial entities
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < 2; i++) {
+                apexPredators.push(new ApexPredator(
+                    150 + Math.random() * (canvas.width - 300),
+                    150 + Math.random() * (canvas.height - 300)
+                ));
+            }
+            
+            for (let i = 0; i < 8; i++) {
                 predators.push(new Predator(
                     100 + Math.random() * (canvas.width - 200),
                     100 + Math.random() * (canvas.height - 200)
                 ));
             }
             
-            for (let i = 0; i < 30; i++) {
+            for (let i = 0; i < 40; i++) {
                 preys.push(new Prey(
                     100 + Math.random() * (canvas.width - 200),
                     100 + Math.random() * (canvas.height - 200)
                 ));
             }
             
-            for (let i = 0; i < 40; i++) {
+            for (let i = 0; i < 5; i++) {
+                jellyfish.push(new Jellyfish(
+                    100 + Math.random() * (canvas.width - 200),
+                    100 + Math.random() * (canvas.height - 200)
+                ));
+            }
+            
+            for (let i = 0; i < 50; i++) {
                 plants.push(new Plant(
                     50 + Math.random() * (canvas.width - 100),
                     50 + Math.random() * (canvas.height - 100)
                 ));
             }
+            
+            addEvent('Hệ sinh thái được khởi tạo', 'birth');
+        }
+        
+        function addApex() {
+            apexPredators.push(new ApexPredator(
+                150 + Math.random() * (canvas.width - 300),
+                150 + Math.random() * (canvas.height - 300)
+            ));
+            addEvent('Thêm siêu thú săn', 'birth');
         }
         
         function addPredator() {
@@ -779,6 +1546,7 @@
                 100 + Math.random() * (canvas.width - 200),
                 100 + Math.random() * (canvas.height - 200)
             ));
+            addEvent('Thêm thú săn', 'birth');
         }
         
         function addPrey() {
@@ -788,10 +1556,40 @@
                     100 + Math.random() * (canvas.height - 200)
                 ));
             }
+            addEvent('Thêm 5 con mồi', 'birth');
+        }
+        
+        function addJellyfish() {
+            jellyfish.push(new Jellyfish(
+                100 + Math.random() * (canvas.width - 200),
+                100 + Math.random() * (canvas.height - 200)
+            ));
+            addEvent('Thêm sứa', 'birth');
+        }
+        
+        function addFood() {
+            for (let i = 0; i < 10; i++) {
+                plants.push(new Plant(
+                    50 + Math.random() * (canvas.width - 100),
+                    50 + Math.random() * (canvas.height - 100)
+                ));
+            }
+            addEvent('Thêm 10 thực vật', 'birth');
         }
         
         function togglePause() {
             isPaused = !isPaused;
+            document.getElementById('pauseBtn').innerHTML = isPaused ? '▶️ Tiếp' : '⏸️ Dừng';
+        }
+        
+        function toggleNight() {
+            isNight = !isNight;
+        }
+        
+        function setSpeed(speed) {
+            gameSpeed = speed;
+            document.querySelectorAll('.speed-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
         }
         
         function resetEcosystem() {
@@ -800,141 +1598,271 @@
         
         // ==================== RENDERING ====================
         function drawBackground() {
-            // Deep ocean gradient
+            // Sky/water gradient
+            const nightMod = isNight ? 0.3 : 1;
             const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            gradient.addColorStop(0, '#0a1628');
-            gradient.addColorStop(0.3, '#0d2035');
-            gradient.addColorStop(0.6, '#0a2540');
-            gradient.addColorStop(1, '#051525');
+            
+            if (isNight) {
+                gradient.addColorStop(0, '#020510');
+                gradient.addColorStop(0.3, '#051020');
+                gradient.addColorStop(0.6, '#081525');
+                gradient.addColorStop(1, '#030810');
+            } else {
+                gradient.addColorStop(0, '#0a1830');
+                gradient.addColorStop(0.2, '#0d2545');
+                gradient.addColorStop(0.5, '#0a3050');
+                gradient.addColorStop(0.8, '#082540');
+                gradient.addColorStop(1, '#051828');
+            }
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             
-            // Light rays from surface
+            // Light rays
             ctx.save();
-            for (let i = 0; i < 5; i++) {
-                const x = 100 + i * 250 + Math.sin(time * 0.001 + i) * 30;
-                const gradient2 = ctx.createLinearGradient(x, 0, x + 100, canvas.height);
-                gradient2.addColorStop(0, 'rgba(100, 200, 255, 0.08)');
-                gradient2.addColorStop(0.5, 'rgba(50, 150, 200, 0.03)');
-                gradient2.addColorStop(1, 'transparent');
-                ctx.fillStyle = gradient2;
+            const rayCount = isNight ? 3 : 6;
+            for (let i = 0; i < rayCount; i++) {
+                const x = 80 + i * 220 + Math.sin(time * 0.0008 + i) * 40;
+                const opacity = isNight ? 0.03 : 0.06;
+                
+                const rayGrad = ctx.createLinearGradient(x, 0, x + 120, canvas.height);
+                rayGrad.addColorStop(0, `rgba(100, 200, 255, ${opacity})`);
+                rayGrad.addColorStop(0.4, `rgba(50, 150, 200, ${opacity * 0.5})`);
+                rayGrad.addColorStop(1, 'transparent');
+                
+                ctx.fillStyle = rayGrad;
                 ctx.beginPath();
                 ctx.moveTo(x, 0);
-                ctx.lineTo(x + 150, canvas.height);
-                ctx.lineTo(x + 50, canvas.height);
+                ctx.lineTo(x + 180, canvas.height);
+                ctx.lineTo(x + 60, canvas.height);
                 ctx.closePath();
                 ctx.fill();
             }
             ctx.restore();
             
-            // Caustic effect (light patterns)
+            // Caustics
             ctx.save();
-            ctx.globalAlpha = 0.03;
-            for (let i = 0; i < 20; i++) {
-                const cx = (Math.sin(time * 0.0005 + i * 0.7) * 0.5 + 0.5) * canvas.width;
-                const cy = (Math.cos(time * 0.0003 + i * 0.5) * 0.5 + 0.5) * canvas.height * 0.5;
-                const gradient3 = ctx.createRadialGradient(cx, cy, 0, cx, cy, 100);
-                gradient3.addColorStop(0, 'rgba(100, 200, 255, 1)');
-                gradient3.addColorStop(1, 'transparent');
-                ctx.fillStyle = gradient3;
+            ctx.globalAlpha = isNight ? 0.015 : 0.04;
+            for (let i = 0; i < 15; i++) {
+                const cx = (Math.sin(time * 0.0004 + i * 0.7) * 0.5 + 0.5) * canvas.width;
+                const cy = (Math.cos(time * 0.0003 + i * 0.5) * 0.3 + 0.2) * canvas.height;
+                const radius = 80 + Math.sin(time * 0.001 + i) * 30;
+                
+                const causticGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+                causticGrad.addColorStop(0, 'rgba(100, 220, 255, 1)');
+                causticGrad.addColorStop(0.5, 'rgba(50, 180, 220, 0.5)');
+                causticGrad.addColorStop(1, 'transparent');
+                
+                ctx.fillStyle = causticGrad;
                 ctx.beginPath();
-                ctx.arc(cx, cy, 100, 0, Math.PI * 2);
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
                 ctx.fill();
             }
             ctx.restore();
             
-            // Bottom decoration (sand/rocks)
-            ctx.fillStyle = 'rgba(30, 50, 60, 0.5)';
-            ctx.beginPath();
-            ctx.moveTo(0, canvas.height);
-            for (let x = 0; x <= canvas.width; x += 50) {
-                const y = canvas.height - 20 - Math.sin(x * 0.02 + time * 0.001) * 10 - Math.random() * 5;
-                ctx.lineTo(x, y);
+            // Sea floor
+            const floorGrad = ctx.createLinearGradient(0, canvas.height - 60, 0, canvas.height);
+            floorGrad.addColorStop(0, 'transparent');
+            floorGrad.addColorStop(1, isNight ? 'rgba(10, 20, 30, 0.8)' : 'rgba(20, 40, 50, 0.6)');
+            ctx.fillStyle = floorGrad;
+            ctx.fillRect(0, canvas.height - 60, canvas.width, 60);
+            
+            // Floor details
+            ctx.fillStyle = isNight ? 'rgba(15, 30, 40, 0.5)' : 'rgba(30, 50, 60, 0.4)';
+            for (let x = 0; x < canvas.width; x += 30) {
+                const h = 5 + Math.sin(x * 0.05 + time * 0.0005) * 3 + Math.random() * 2;
+                ctx.beginPath();
+                ctx.ellipse(x + Math.random() * 20, canvas.height - 5, 15 + Math.random() * 10, h, 0, 0, Math.PI * 2);
+                ctx.fill();
             }
-            ctx.lineTo(canvas.width, canvas.height);
-            ctx.fill();
+            
+            // Stars at night
+            if (isNight) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                for (let i = 0; i < 50; i++) {
+                    const sx = (Math.sin(i * 123.456) * 0.5 + 0.5) * canvas.width;
+                    const sy = (Math.cos(i * 78.901) * 0.3 + 0.1) * canvas.height * 0.4;
+                    const ss = 1 + Math.sin(time * 0.003 + i) * 0.5;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, ss, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+        
+        function updatePopulationGraph() {
+            // Record current populations
+            populationHistory.apex.push(apexPredators.filter(e => !e.dead).length);
+            populationHistory.predators.push(predators.filter(e => !e.dead).length);
+            populationHistory.prey.push(preys.filter(e => !e.dead).length);
+            populationHistory.jellyfish.push(jellyfish.filter(e => !e.dead).length);
+            populationHistory.plants.push(plants.filter(e => !e.dead).length);
+            
+            // Trim history
+            Object.keys(populationHistory).forEach(k => {
+                if (populationHistory[k].length > maxHistoryLength) {
+                    populationHistory[k].shift();
+                }
+            });
+            
+            // Draw graph
+            graphCtx.fillStyle = 'rgba(0, 20, 40, 0.9)';
+            graphCtx.fillRect(0, 0, graphCanvas.width, graphCanvas.height);
+            
+            const maxPop = Math.max(
+                ...populationHistory.prey,
+                ...populationHistory.plants,
+                10
+            );
+            
+            const colors = {
+                apex: '#ff0066',
+                predators: '#ff6644',
+                prey: '#44ffaa',
+                jellyfish: '#cc66ff',
+                plants: '#88ff44'
+            };
+            
+            const scales = {
+                apex: 5,
+                predators: 3,
+                prey: 1,
+                jellyfish: 4,
+                plants: 1
+            };
+            
+            Object.keys(populationHistory).forEach(key => {
+                const data = populationHistory[key];
+                if (data.length < 2) return;
+                
+                graphCtx.strokeStyle = colors[key];
+                graphCtx.lineWidth = 1.5;
+                graphCtx.beginPath();
+                
+                for (let i = 0; i < data.length; i++) {
+                    const x = (i / maxHistoryLength) * graphCanvas.width;
+                    const y = graphCanvas.height - (data[i] * scales[key] / maxPop) * graphCanvas.height * 0.9;
+                    
+                    if (i === 0) graphCtx.moveTo(x, y);
+                    else graphCtx.lineTo(x, y);
+                }
+                
+                graphCtx.stroke();
+            });
         }
         
         function updateHUD() {
-            document.getElementById('predatorCount').textContent = predators.filter(p => !p.dead).length;
-            document.getElementById('preyCount').textContent = preys.filter(p => !p.dead).length;
-            document.getElementById('plantCount').textContent = plants.filter(p => !p.dead).length;
-            document.getElementById('generation').textContent = generation;
+            document.getElementById('apexCount').textContent = apexPredators.filter(e => !e.dead).length;
+            document.getElementById('predatorCount').textContent = predators.filter(e => !e.dead).length;
+            document.getElementById('preyCount').textContent = preys.filter(e => !e.dead).length;
+            document.getElementById('jellyfishCount').textContent = jellyfish.filter(e => !e.dead).length;
+            document.getElementById('plantCount').textContent = plants.filter(e => !e.dead).length;
+            document.getElementById('simTime').textContent = formatTime(simulationTime);
         }
         
         // ==================== MAIN LOOP ====================
         function update() {
             time++;
+            simulationTime += gameSpeed;
             
-            // Update and handle reproduction
+            // Update entities and collect offspring
+            const newApex = [];
+            apexPredators.forEach(e => {
+                const offspring = e.update(predators, preys, jellyfish);
+                if (offspring) newApex.push(offspring);
+            });
+            apexPredators.push(...newApex);
+            
             const newPredators = [];
-            for (const predator of predators) {
-                const offspring = predator.update(preys, predators);
+            predators.forEach(e => {
+                const offspring = e.update(apexPredators, preys, predators);
                 if (offspring) newPredators.push(offspring);
-            }
+            });
             predators.push(...newPredators);
             
             const newPreys = [];
-            for (const prey of preys) {
-                const offspring = prey.update(predators, preys, plants);
+            preys.forEach(e => {
+                const offspring = e.update(apexPredators, predators, preys, plants, jellyfish);
                 if (offspring) newPreys.push(offspring);
-            }
+            });
             preys.push(...newPreys);
             
-            for (const plant of plants) {
-                plant.update();
-            }
+            const newJellyfish = [];
+            jellyfish.forEach(e => {
+                const offspring = e.update();
+                if (offspring) newJellyfish.push(offspring);
+            });
+            jellyfish.push(...newJellyfish);
             
-            // Remove dead entities
-            predators = predators.filter(p => !p.dead);
-            preys = preys.filter(p => !p.dead);
-            plants = plants.filter(p => !p.dead);
+            plants.forEach(e => e.update());
             
-            // Spawn new plants periodically
-            if (plants.length < 50 && Math.random() < 0.03) {
+            // Remove dead entities with death particles
+            const beforePrey = preys.length;
+            preys = preys.filter(e => {
+                if (e.dead) {
+                    for (let i = 0; i < 5; i++) {
+                        particles.push(new Particle(e.pos.x, e.pos.y, `hsl(${e.hue}, 80%, 60%)`));
+                    }
+                }
+                return !e.dead;
+            });
+            
+            apexPredators = apexPredators.filter(e => !e.dead);
+            predators = predators.filter(e => !e.dead);
+            jellyfish = jellyfish.filter(e => !e.dead);
+            plants = plants.filter(e => !e.dead);
+            
+            // Maintain ecosystem balance
+            if (plants.length < 30 && Math.random() < 0.05 * gameSpeed) {
                 plants.push(new Plant(
                     50 + Math.random() * (canvas.width - 100),
                     50 + Math.random() * (canvas.height - 100)
                 ));
             }
             
-            // Maintain minimum prey population
-            if (preys.length < 5 && Math.random() < 0.05) {
+            if (preys.length < 8 && Math.random() < 0.03 * gameSpeed) {
                 preys.push(new Prey(
                     100 + Math.random() * (canvas.width - 200),
                     100 + Math.random() * (canvas.height - 200)
                 ));
             }
             
-            // Update bubbles
-            if (Math.random() < 0.05) {
+            // Update effects
+            if (Math.random() < 0.08 * gameSpeed) {
                 bubbles.push(new Bubble());
             }
+            
             bubbles = bubbles.filter(b => b.update());
+            particles = particles.filter(p => p.update());
+            
+            // Update graph every 30 frames
+            if (time % 30 === 0) {
+                updatePopulationGraph();
+            }
         }
         
         function render() {
             drawBackground();
             
-            // Draw bubbles (background)
-            for (const bubble of bubbles) {
-                bubble.draw(ctx);
-            }
+            // Draw bubbles (background layer)
+            bubbles.forEach(b => b.draw(ctx));
             
             // Draw plants
-            for (const plant of plants) {
-                plant.draw(ctx);
-            }
+            plants.forEach(e => e.draw(ctx));
+            
+            // Draw particles
+            particles.forEach(p => p.draw(ctx));
             
             // Draw prey
-            for (const prey of preys) {
-                prey.draw(ctx);
-            }
+            preys.forEach(e => e.draw(ctx));
+            
+            // Draw jellyfish
+            jellyfish.forEach(e => e.draw(ctx));
             
             // Draw predators
-            for (const predator of predators) {
-                predator.draw(ctx);
-            }
+            predators.forEach(e => e.draw(ctx));
+            
+            // Draw apex predators
+            apexPredators.forEach(e => e.draw(ctx));
             
             updateHUD();
         }
